@@ -1,0 +1,110 @@
+/* Custom styles for the restaurant website */
+
+/* Black theme styles */
+.black {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1c1c1c;
+}
+
+/* Additional black theme utilities */
+.black .bg-primary-black {
+  background-color: var(--bg-primary) !important;
+}
+
+.black .bg-secondary-black {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* Override Tailwind classes for black theme */
+.black .bg-primary-black\/80 {
+  background-color: rgba(10, 10, 10, 0.8) !important;
+}
+
+.black .bg-primary-black\/90 {
+  background-color: rgba(10, 10, 10, 0.9) !important;
+}
+
+.black .bg-secondary-black\/50 {
+  background-color: rgba(28, 28, 28, 0.5) !important;
+}
+
+.black .bg-secondary-black\/80 {
+  background-color: rgba(28, 28, 28, 0.8) !important;
+}
+
+.black .bg-secondary-black\/90 {
+  background-color: rgba(28, 28, 28, 0.9) !important;
+}
+
+/* Ensure black theme colors override default dark colors when both classes are present */
+.dark.black .bg-primary-dark {
+  background-color: var(--bg-primary) !important;
+}
+
+.dark.black .bg-secondary-dark {
+  background-color: var(--bg-secondary) !important;
+}
+
+.dark.black .bg-primary-dark\/80 {
+  background-color: rgba(10, 10, 10, 0.8) !important;
+}
+
+.dark.black .bg-primary-dark\/90 {
+  background-color: rgba(10, 10, 10, 0.9) !important;
+}
+
+.dark.black .bg-secondary-dark\/50 {
+  background-color: rgba(28, 28, 28, 0.5) !important;
+}
+
+/* Parallax background styles */
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Black theme specific adjustments */
+.black {
+  --text-light: #e5e7eb;
+  --text-cream: #f5f5dc;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+.black .text-light-cream {
+  color: var(--text-cream) !important;
+}
+
+.black .border-white\/20 {
+  border-color: var(--border-color) !important;
+}
+
+/* Fix for dropdown/select options visibility */
+select option {
+  background-color: white !important;
+  color: black !important;
+}
+
+.dark select option {
+  background-color: #1f2937 !important;
+  color: white !important;
+}
+
+.black select option {
+  background-color: #1c1c1c !important;
+  color: #f5f5dc !important;
+}
+
+/* Additional select styling for better contrast */
+select {
+  color: inherit;
+}
+
+.dark select {
+  color: #f5f5dc;
+}
+
+.black select {
+  color: #f5f5dc;
+}

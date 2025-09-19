@@ -1,0 +1,53 @@
+# Netlify configuration for Vite React app
+
+[build]
+  # Command to build the application
+  command = "npm run build"
+  # Directory where the built files will be located
+  publish = "dist"
+
+[dev]
+  # Command for local development
+  command = "npm run dev"
+  # Local development port
+  port = 5173
+
+# Redirects configuration for Single Page Application (SPA)
+[[redirects]]
+  # Redirect all routes to index.html for client-side routing
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers configuration for better performance and security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Security headers
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Performance headers
+    Cache-Control = "public, max-age=31536000"
+
+# Specific headers for HTML files
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Specific headers for images
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Environment variables (you can set these in Netlify dashboard)
+[build.environment]
+  NODE_VERSION = "18"
+
+# Function settings (if you plan to use Netlify Functions later)
+[functions]
+  directory = "netlify/functions"
